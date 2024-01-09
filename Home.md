@@ -1,5 +1,6 @@
 # Waterlevel prediction (last update 2023.12.15)
-# 수정중
+# 아래는 단순 참조용. 더 자세한 프로젝트는 아래 노션 참조.
+[Notion](https://www.notion.so/55301e5d1c8f4c08b78db12de2e16994?pvs=4)
 
 ```bash
 ├── data                    
@@ -11,8 +12,8 @@
 │   ├── Collect_data.py: api를 이용한 데이터 수집
 │   ├── Prepare_data.py: 수집된 데이터 병합 및 기본 전처리 
 │   ├── EDA.ipynb: 데이터 eda, 전처리, feature engineering 
-│   ├── hangang_prediction.ipynb: subject 1에 해당하는 모델링 및 결과 추론
-│   ├── leadtime_prediction.ipynb: subject 2에 해당하는 모델링 및 결과 추론
+│   ├── hangang_predict.ipynb: subject 1에 해당하는 모델링 및 결과 추론
+│   ├── leadtime_predict.ipynb: subject 2에 해당하는 모델링 및 결과 추론
 │   ├── data_source.txt: 수집하고자하는 데이터 목록
 └── └── .env : api key를 저장하는 환경변수
 ```
@@ -76,18 +77,20 @@ SERVICE_KEY2=XXX
 
 ### Feature engineering  
 -> hour, month 컬럼 추가 및 sin, cos 변환 <br>
--> 각 대교별 수위 차분값(10분 변화) 추가 <br>
 -> 각 대교별 10분전 수위 추가 <br>
 
-## [hangang_prediction.ipynb, leadtime_prediction.ipynb]
+## [hangang_predict.ipynb, leadtime_predict.ipynb]
 
 -> 선행시간 target, 모델 방식(월별,홍수기,전체 학습), parameter을 선택 가능. <br>
 
-### [hangang_prediction.ipynb]
+### [hangang_predict.ipynb]
 -> 각 대교별 선행시간 10분에 수위를 예측. <br>
 -> 3가지 model 학습 방식을 선택 - 월별/홍수기 유무/전체 <br> 
 -> 각 대교별로 3가지 방식을 모두 사용하여 월별로 가장 좋은 결과를 선택. <br>
 
-### [leadtime_prediction.ipynb]
--> 선행시간에 2023년 잠수교 수위를 예측하여 정확도 비교.  <br> 
--> tune된 하이퍼 파라미터를 이용하여 각 선행시간을 예측 및 feature importance 확인
+### [leadtime_predict.ipynb]
+-> 다양한 선행시간에 2023년 잠수교 수위를 예측하여 정확도 비교.  <br> 
+-> tune된 하이퍼 파라미터를 이용하여 각 선행시간을 예측 및 feature importance 확인 <br>
+-> 선행시간별 모델 구성을 class로 작성하여 쉽게 다양한 선행시간 비교 가능
+
+
