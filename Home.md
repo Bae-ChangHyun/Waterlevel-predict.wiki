@@ -1,6 +1,6 @@
 # Waterlevel prediction (last update 2023.12.15)
 # 아래는 단순 참조용. 더 자세한 프로젝트는 아래 노션 참조.
-[Notion](https://www.notion.so/55301e5d1c8f4c08b78db12de2e16994?pvs=4)
+<a href="https://www.notion.so/55301e5d1c8f4c08b78db12de2e16994?pvs=4"><img src="https://img.shields.io/badge/%EC%A3%BC%EC%A0%9C2-3776AB?logo=notion&logoColor=%23000000&color=%23FFFFFF&link=https%3A%2F%2Fwww.notion.so%2F55301e5d1c8f4c08b78db12de2e16994%3Fpvs%3D4"/></a>
 
 ```bash
 ├── data                    
